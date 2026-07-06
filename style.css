@@ -9,7 +9,7 @@ html, body {
   height: 100%;
  
 
-   background-image: url("ChatGPT Image Jul 5, 2026, 02_21_11 PM.png");
+   background-image: url("https://i.pinimg.com/736x/28/27/28/282728359aaac4bb0aa5906025a44fe7.jpg");
     background-size: cover; 
     background-position: center; 
     background-repeat: no-repeat;
@@ -82,6 +82,12 @@ html, body {
     text-align: center;
     border-radius: 10px;
 }
+#restartbut{
+    font-size:50px;
+    margin-top:13px;
+    z-index:1;
+    color:#070006;
+}
 
 .boxes{
     height: 70%;
@@ -104,7 +110,6 @@ html, body {
 .card{
     height: 21%;
     width: 13%;
-    
     border: 5px solid #4b77dd;
     margin: 10px;
     border-radius: 10px;
@@ -145,4 +150,10 @@ html, body {
     display:flex;
     justify-content:center;
     align-items:center;
+}
+.cardinner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
 }

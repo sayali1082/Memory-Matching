@@ -1,18 +1,16 @@
-const cards= document.querySelectorAll(".card");
+const cards = document.querySelectorAll(".card");
+const move = document.querySelector(".moveCount");
+const restartbut = document.getElementById("restartbut");
 
-cards.forEach(card=>{
+let moves = 0;
 
-    card.addEventListener("click",()=>{
-
+cards.forEach(card => {
+    card.addEventListener("click", () => {
         card.classList.toggle("flip");
-
     });
-
 });
 
-const move= document.querySelector(".moveCount");
-
-let moves =0;
+clear
 cards.forEach(card => {
     card.addEventListener("click", () => {
         moves++;
@@ -20,3 +18,14 @@ cards.forEach(card => {
     });
 });
 
+
+restartbut.addEventListener("click", () => {
+
+    moves = 0;
+    move.textContent = 0;
+
+    cards.forEach(card => {
+        card.classList.remove("flip");
+    });
+
+});
