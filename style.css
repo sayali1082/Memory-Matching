@@ -31,10 +31,12 @@ html, body {
    
 }
 .title{
-    height: 50%;
-    width: 60%;
-    /* background-color: #636f27; */
-    font-size: 100px;
+    font-size:80px;
+    font-weight:900;
+    color:rgb(27, 61, 116);
+    text-shadow:
+        3px 3px 0 #5f93ff,
+        6px 6px 10px rgba(0,0,0,.15);
 }
 .details{
     height: 50%;
@@ -104,7 +106,10 @@ html, body {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: wrap;box-shadow: #5f93ff;
+    box-shadow:
+        10px 10px 20px #0f368c,
+        20px 20px 20px rgb(3, 26, 79);
     
 }
 .card{
@@ -117,6 +122,9 @@ html, body {
     object-fit: cover;
     background-size: cover;
     perspective:1000px;
+   text-shadow:
+        3px 3px 0 #5f93ff,
+        6px 6px 10px rgba(0,0,0,.15);
 }
 .cardinner{
     width:100%;
