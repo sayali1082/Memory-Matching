@@ -19,7 +19,7 @@ cards.forEach(card => {
 
 
 // Restart Game
-restartbut.addEventListener("click", () => {
+restartBut.addEventListener("click", () => {
 
     // Reset moves
     moves = 0;
@@ -38,7 +38,13 @@ restartbut.addEventListener("click", () => {
     cards.forEach(card => {
         card.classList.remove("flip");
         card.classList.remove("matched");
-    });
+
+        card.style.display = "block";          // Show card again
+        card.style.visibility = "visible";     // Make visible
+        card.style.opacity = "1";              // Reset fade
+        card.style.pointerEvents = "auto";     // Clickable again
+        card.style.transition = ""; 
+        });
 
 });
 
@@ -68,63 +74,98 @@ function startTimer() {
 startTimer();
 
 
-//pair count
+// Pair Count
 const pairCount = document.getElementById("pairCount");
-let pairs = 0;
-if(firstCard.dataset.image === secondCard.dataset.image){
-
-    pairs++;
-    pairCount.textContent = pairs;
-
-    firstCard.classList.add("matched");
-    secondCard.classList.add("matched");
-}
 
 let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
+let pairs = 0;
 
 cards.forEach(card => {
+    card.addEventListener("click", flipCard);
+});
 
-    card.addEventListener("click", () => {
+function flipCard() {
 
-        if(lockBoard) return;
-        if(card === firstCard) return;
+    if (lockBoard) return;
 
-        card.classList.add("flip");
+    if (this === firstCard) return;
 
-        if(firstCard === null){
-            firstCard = card;
-            return;
+    if (this.classList.contains("matched")) return;
+
+    this.classList.add("flip");
+
+    if (!firstCard) {
+        firstCard = this;
+        return;
+    }
+
+    secondCard = this;
+    lockBoard = true;
+
+    checkMatch();
+}
+
+function checkMatch() {
+
+    if (firstCard.dataset.card === secondCard.dataset.card) {
+
+        pairs++;
+        pairCount.textContent = pairs;
+
+        if (pairs === 12) {
+
+            clearInterval(interval);
+
+            document.getElementById("winner").style.display = "flex";
+
+            document.getElementById("finalMoves").textContent = moves;
+            document.getElementById("finalTime").textContent = timer.textContent;
         }
 
-        secondCard = card;
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
 
-        if(firstCard.dataset.card === secondCard.dataset.card){
+        // Fade animation
+        firstCard.style.transition = "opacity 0.5s";
+        secondCard.style.transition = "opacity 0.5s";
 
-            pairs++;
-            pairCount.textContent = pairs;
+        firstCard.style.opacity = "0";
+        secondCard.style.opacity = "0";
 
-            firstCard = null;
-            secondCard = null;
+        setTimeout(() => {
 
-        }else{
+            firstCard.style.visibility = "hidden";
+            secondCard.style.visibility = "hidden";
 
-            lockBoard = true;
+            firstCard.style.pointerEvents = "none";
+            secondCard.style.pointerEvents = "none";
 
-            setTimeout(() => {
+            resetBoard();
 
-                firstCard.classList.remove("flip");
-                secondCard.classList.remove("flip");
+        }, 500);
 
-                firstCard = null;
-                secondCard = null;
+    } else {
 
-                lockBoard = false;
+        setTimeout(() => {
 
-            },1000);
-        }
+            firstCard.classList.remove("flip");
+            secondCard.classList.remove("flip");
 
-    });
+            resetBoard();
 
+        }, 800);
+
+    }
+}
+
+function resetBoard() {
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+}
+
+document.getElementById("playAgain").addEventListener("click", () => {
+    location.reload();
 });
